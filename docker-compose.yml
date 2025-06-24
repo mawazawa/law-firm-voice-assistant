@@ -1,0 +1,66 @@
+version: '3.8'
+
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - law-firm-network
+
+  neo4j:
+    image: neo4j:5
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    environment:
+      - NEO4J_AUTH=neo4j/testpassword123
+      - NEO4J_PLUGINS=["apoc"]
+    volumes:
+      - neo4j_data:/data
+    networks:
+      - law-firm-network
+
+  backend:
+    build: ./backend
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - REDIS_URL=redis://redis:6379    env_file:
+      - .env
+    depends_on:
+      - redis
+      - neo4j
+    networks:
+      - law-firm-network
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+
+  document-processor:
+    build: ./services/document-processor
+    ports:
+      - "8000:8000"
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - REDIS_URL=redis://redis:6379
+    env_file:
+      - .env
+    depends_on:
+      - redis
+    networks:
+      - law-firm-network
+    volumes:
+      - ./services/document-processor:/app
+      - /app/__pycache__
+
+volumes:
+  redis_data:
+  neo4j_data:
+
+networks:
+  law-firm-network:
+    driver: bridge

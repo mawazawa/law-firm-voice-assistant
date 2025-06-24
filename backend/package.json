@@ -1,0 +1,41 @@
+{
+  "name": "law-firm-voice-backend",
+  "version": "1.0.0",
+  "description": "Backend API for law firm voice assistant",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js",
+    "test": "jest --coverage",
+    "test:watch": "jest --watch",
+    "lint": "eslint src/",
+    "format": "prettier --write 'src/**/*.{js,json}'"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "twilio": "^5.3.6",
+    "@google/generative-ai": "^0.21.0",
+    "@supabase/supabase-js": "^2.48.0",
+    "neo4j-driver": "^5.27.0",
+    "socket.io": "^4.8.1",
+    "redis": "^4.7.0",
+    "helmet": "^8.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "compression": "^1.7.5",
+    "express-rate-limit": "^7.5.0",
+    "winston": "^3.16.0",
+    "joi": "^17.13.3"
+  },
+  "devDependencies": {    "nodemon": "^3.1.7",
+    "jest": "^29.7.0",
+    "@types/node": "^22.10.2",
+    "eslint": "^9.16.0",
+    "prettier": "^3.4.2",
+    "supertest": "^7.0.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
